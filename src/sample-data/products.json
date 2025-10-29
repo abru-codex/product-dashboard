@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "name": "Wireless Mouse",
+    "price": 120,
+    "category": "Electronics",
+    "image": "https://placehold.co/150x150?text=Wireless+Mouse"
+  },
+  {
+    "id": 2,
+    "name": "Bluetooth Headphones",
+    "price": 350,
+    "category": "Electronics",
+    "image": "https://placehold.co/150x150?text=Headphones"
+  },
+  {
+    "id": 3,
+    "name": "Mechanical Keyboard",
+    "price": 450,
+    "category": "Electronics",
+    "image": "https://placehold.co/150x150?text=Keyboard"
+  },
+  {
+    "id": 4,
+    "name": "Running Shoes",
+    "price": 280,
+    "category": "Sportswear",
+    "image": "https://placehold.co/150x150?text=Running+Shoes"
+  },
+  {
+    "id": 5,
+    "name": "Fitness Watch",
+    "price": 520,
+    "category": "Sportswear",
+    "image": "https://placehold.co/150x150?text=Fitness+Watch"
+  },
+  {
+    "id": 6,
+    "name": "Coffee Maker",
+    "price": 700,
+    "category": "Home",
+    "image": "https://placehold.co/150x150?text=Coffee+Maker"
+  },
+  {
+    "id": 7,
+    "name": "Smart Lamp",
+    "price": 250,
+    "category": "Home",
+    "image": "https://placehold.co/150x150?text=Smart+Lamp"
+  },
+  {
+    "id": 8,
+    "name": "Cookware Set",
+    "price": 480,
+    "category": "Home",
+    "image": "https://placehold.co/150x150?text=Cookware+Set"
+  },
+  {
+    "id": 9,
+    "name": "Denim Jacket",
+    "price": 310,
+    "category": "Fashion",
+    "image": "https://placehold.co/150x150?text=Denim+Jacket"
+  },
+  {
+    "id": 10,
+    "name": "Leather Wallet",
+    "price": 190,
+    "category": "Fashion",
+    "image": "https://placehold.co/150x150?text=Leather+Wallet"
+  }
+]
