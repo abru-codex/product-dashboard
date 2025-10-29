@@ -7,7 +7,7 @@ export default function CartSummary({ cart, onIncrease, onDecrease, onRemove }) 
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-4 sticky top-20">
+    <div className="bg-white border border-gray-200 p-4 sticky top-20">
       <h2 className="text-base font-medium text-gray-700 mb-4">
         Cart ({totalItems})
       </h2>
