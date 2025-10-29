@@ -12,6 +12,8 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [categories, setCategories] = useState([]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
 
   useEffect(() => {
     setProducts(productsData);
@@ -30,11 +32,20 @@ export default function App() {
     }
     if (window.innerWidth < 1024) {
       setSidebarOpen(false);
+      setFilterOpen(false); // Close filter panel on mobile after selection
     }
   };
 
   const handleMenuToggle = () => {
     setSidebarOpen(!sidebarOpen);
+  };
+
+  const handleFilterToggle = () => {
+    setFilterOpen(!filterOpen);
+  };
+
+  const handleCartToggle = () => {
+    setCartOpen(!cartOpen);
   };
 
   const handleAddToCart = (product) => {
@@ -93,13 +104,22 @@ export default function App() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-2">
+            <div className="hidden lg:block lg:col-span-2">
               <FilterPanel
                 categories={categories}
                 selectedCategory={selectedCategory}
                 onCategoryClick={handleCategoryClick}
               />
             </div>
+
+            {/* Mobile Filter Drawer */}
+            <FilterPanel
+              categories={categories}
+              selectedCategory={selectedCategory}
+              onCategoryClick={handleCategoryClick}
+              isOpen={filterOpen}
+              onClose={() => setFilterOpen(false)}
+            />
 
             <div className="lg:col-span-7">
               <div className="bg-white border border-gray-200 p-6">
@@ -128,7 +148,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="lg:col-span-3">
+            <div className="hidden lg:block lg:col-span-3">
               <CartSummary
                 cart={cart}
                 onIncrease={handleIncreaseQuantity}
@@ -136,9 +156,45 @@ export default function App() {
                 onRemove={handleRemoveFromCart}
               />
             </div>
+
+            {/* Mobile Cart Drawer */}
+            <CartSummary
+              cart={cart}
+              onIncrease={handleIncreaseQuantity}
+              onDecrease={handleDecreaseQuantity}
+              onRemove={handleRemoveFromCart}
+              isOpen={cartOpen}
+              onClose={() => setCartOpen(false)}
+            />
           </div>
         </div>
       </div>
+
+      {/* Floating Action Buttons - Mobile Only */}
+      <button
+        onClick={handleFilterToggle}
+        className="lg:hidden fixed bottom-4 left-4 w-14 h-14 bg-[rgb(59,142,185)] text-white rounded-full shadow-lg hover:bg-[rgb(49,132,175)] transition-colors flex items-center justify-center z-30"
+        aria-label="Toggle filters"
+      >
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+        </svg>
+      </button>
+
+      <button
+        onClick={handleCartToggle}
+        className="lg:hidden fixed bottom-4 right-4 w-14 h-14 bg-[rgb(59,142,185)] text-white rounded-full shadow-lg hover:bg-[rgb(49,132,175)] transition-colors flex items-center justify-center z-30"
+        aria-label="Toggle cart"
+      >
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        {cart.length > 0 && (
+          <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+            {cart.length}
+          </span>
+        )}
+      </button>
     </div>
   );
 }
